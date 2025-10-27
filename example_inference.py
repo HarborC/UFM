@@ -92,13 +92,19 @@ def visualize_results(source_image, target_image, flow_output, covisibility, out
 
 def main():
     parser = argparse.ArgumentParser(description="UFM inference example")
+    # parser.add_argument(
+    #     "--source", "-s", default="/home/gpcv/Data4/Datasets/WHU/AVD/2024-11/2024-11-26_11-11-17/hkvison_image/1732591365399289131.jpg", help="Path to source image"
+    # )
+    # parser.add_argument(
+    #     "--target", "-t", default="/home/gpcv/Data4/Datasets/WHU/AVD/2024-11/2024-11-26_11-11-17/hkvison_image/1732591369099312067.jpg", help="Path to target image"
+    # )
     parser.add_argument(
-        "--source", "-s", default="examples/image_pairs/fire_academy_0.png", help="Path to source image"
+        "--source", "-s", default="/home/gpcv/Data4/Datasets/WHU/AVD/2024-11/2024-11-26_11-11-17/hkvison_image/1732591365399289131.jpg", help="Path to source image"
     )
     parser.add_argument(
-        "--target", "-t", default="examples/image_pairs/fire_academy_1.png", help="Path to target image"
+        "--target", "-t", default="/home/gpcv/Data4/projects/Modules/UFM/examples/image_pairs/02.png", help="Path to target image"
     )
-    parser.add_argument("--model", choices=["base", "refine"], default="base", help="Model variant to use")
+    parser.add_argument("--model", choices=["base", "refine"], default="refine", help="Model variant to use")
     parser.add_argument("--output", "-o", default="ufm_output.png", help="Output visualization path")
     parser.add_argument("--show", action="store_true", help="Display the visualization")
 
@@ -107,7 +113,7 @@ def main():
     # Load model
     print(f"Loading UFM {args.model} model...")
     if args.model == "refine":
-        model = UniFlowMatchClassificationRefinement.from_pretrained("infinity1096/UFM-Refine")
+        model = UniFlowMatchClassificationRefinement.from_pretrained("infinity1096/UFM-Refine-336")
     else:
         model = UniFlowMatchConfidence.from_pretrained("infinity1096/UFM-Base")
 
